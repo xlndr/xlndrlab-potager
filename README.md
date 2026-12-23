@@ -10,4 +10,4 @@ Petit jeu de défense en pixel art : des plantes solidaires repoussent les Nazes
 
 ## Compte et progression
 Les 3 premiers niveaux se jouent sans compte (`SANS_COMPTE` dans `jeu.js`, et `sans_compte` dans la fiche du socle : garder les deux d'accord). La suite demande un compte xlndr lab gratuit ; un niveau déjà gagné et un téléphone déjà connecté une fois restent ouverts. La progression part avec le compte par la pièce `progression` du socle.
-`reprise.js` reçoit la partie de l'ancienne adresse (xlndr.github.io). Essai de bout en bout, avec le vrai serveur : voir l'en-tête de `tests/compte.js`.
+`reprise.js` reçoit la partie de l'ancienne adresse (xlndr.github.io). Essai de bout en bout, avec le vrai serveur : `test/progression-app.cjs` du dépôt xlndrlab-compte.
