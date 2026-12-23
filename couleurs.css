@@ -1,0 +1,14 @@
+/* Thème « Fleurs de Résistance » : identité de l'app (thème de base). */
+:root[data-xk-theme="fleurs-de-resistance"] {
+  --xk-fond: #23361f;
+  --xk-fond-2: #33502b;
+  --xk-encre: #1c1410;
+  --xk-texte: #fff6dc;
+  --xk-papier: #fff3d0;
+  --xk-accent: #e0463c;
+  --xk-accent-2: #ffd23f;
+  --xk-accent-3: #6fd0ff;
+  --xk-accent-4: #37a84a;
+  --xk-succes: #5fd16a;
+  --xk-alerte: #ff9a3c;
+}

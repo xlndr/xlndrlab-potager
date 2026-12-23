@@ -1,0 +1,51 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+[hidden]{display:none!important}
+body{background:var(--xk-fond);color:var(--xk-texte);font:16px/1.35 ui-rounded,"Trebuchet MS",system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:safe center;touch-action:manipulation;-webkit-user-select:none;user-select:none;overflow:hidden}
+.large{width:100%;max-width:900px}
+header{display:flex;padding-top:max(8px,env(safe-area-inset-top))!important;align-items:center;gap:10px;padding:8px 10px;font-weight:700}
+#rosee{background:var(--xk-papier);color:var(--xk-encre);border-radius:6px;padding:4px 10px;font-size:20px;min-width:84px;font-variant-numeric:tabular-nums}
+#rosee.non{outline:3px solid var(--xk-alerte)}
+#vague{flex:1;height:14px;background:var(--xk-fond-2);border-radius:4px;overflow:hidden}
+#vague i{display:block;height:100%;width:0;background:var(--xk-accent)}
+button{font:inherit;color:var(--xk-encre);background:var(--xk-papier);border:0;border-radius:6px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--xk-accent-3);outline-offset:2px}
+#pause{width:44px;height:44px;font-weight:700}
+#jeu{display:block;image-rendering:pixelated;touch-action:none}
+#dit{display:flex;align-items:center;gap:8px;min-height:60px;padding:6px 10px}
+#dit canvas{width:48px;height:48px;image-rendering:pixelated;flex:none}
+#dit b{display:block;font-size:14px;color:var(--xk-accent-2)}
+#dit span{font-size:16px}
+#cartes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 10px max(12px,env(safe-area-inset-bottom));max-width:520px}
+.carte{min-height:88px;padding:4px 2px;display:flex;flex-direction:column;align-items:center;justify-content:safe center;justify-content:center;border:3px solid transparent;font-weight:700;font-size:16px}
+.carte canvas{width:48px;height:48px;image-rendering:pixelated}
+.carte.sel{border-color:var(--xk-accent);background:var(--xk-accent-2)}
+.carte.cher{opacity:.5}
+#fin{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:20px}
+#fin.on{display:flex}
+#fin>div{background:var(--xk-papier);color:var(--xk-encre);border-radius:10px;padding:20px;max-width:360px;text-align:center}
+#face{display:flex;justify-content:center;gap:12px}#face canvas{width:96px;height:96px;image-rendering:pixelated}
+#fin{z-index:3;overflow:auto}#fin p{margin:8px 0;white-space:pre-line}
+#fin h1{margin:0 0 8px;font-size:24px}
+#fin button{background:var(--xk-accent);color:#fff;font-weight:700;padding:12px 22px;min-height:48px;margin-top:8px}
+@media (max-width:480px){#dit{min-height:80px}}
+#tourne{display:none;margin:0;padding:2px 10px;color:var(--xk-accent-2)}
+@media (orientation:landscape) and (max-height:520px){#tourne{display:block}}
+@media (orientation:landscape) and (max-height:520px){#dit{min-height:46px;padding:0 10px}.carte{min-height:56px;flex-direction:row}header{padding:2px 10px}}
+#fin button.doux{background:none;color:var(--xk-encre);text-decoration:underline;display:block;margin:4px auto 0}
+#menu{position:fixed;inset:0;z-index:2;background:var(--xk-fond);overflow:auto;text-align:center;padding:max(16px,env(safe-area-inset-top)) 14px max(16px,env(safe-area-inset-bottom))}
+#menu>div{max-width:460px;margin:auto}
+#menu h1{margin:6px 0;font-size:28px}#menu p{margin:6px 0 14px}
+#affiche{width:320px;height:80px;image-rendering:pixelated}
+#niveaux h2{font-size:18px;margin:14px 0 8px}#niveaux h2 small{display:block;font-size:14px;font-weight:400}
+.grille{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.grille button{min-height:60px;padding:4px 0;font-weight:700;font-size:20px;line-height:1.2}
+.grille button small{display:block;font-size:12px;margin-top:2px;white-space:nowrap}
+.grille button:disabled{opacity:.45;cursor:default}
+.grille button.gagne{background:#9be29f}.grille button.suite{background:var(--xk-accent-2)}
+#vote{min-height:44px;padding:8px 16px;font-weight:700}
+/* le bandeau « Mesure anonyme » attend au menu : il ne cache jamais la partie */
+#menu[hidden]~#xn1{display:none!important}
+#choix button{width:100%}#fin #choix button{background:var(--xk-accent-2);color:var(--xk-encre);padding:8px 12px}
+#menu .petit{font-size:14px}
+.lien{background:none;color:var(--xk-texte);text-decoration:underline;min-height:44px;padding:0 8px}a{color:var(--xk-texte);display:inline-block;padding:12px 8px}

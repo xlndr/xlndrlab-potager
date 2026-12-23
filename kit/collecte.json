@@ -1,0 +1,80 @@
+{
+ "format": "xlndr-collecte/v1",
+ "app": "fleurs-de-resistance",
+ "nom": "Fleurs de Résistance",
+ "version": 1,
+ "envoi_auto_n1": true,
+ "envoi_direct": true,
+ "note": "Totaux anonymes envoyés quand on quitte le jeu, accord du pilote le 23/12/2026. Seuil d'affichage bêta : 3.",
+ "donnees": [
+  {
+   "cle": "ouvertures",
+   "niveau": 1,
+   "libelle": "Ouvertures du jeu",
+   "finalite": "améliorer l'app",
+   "decision": "continuer ou arrêter le jeu",
+   "duree": "24 mois"
+  },
+  {
+   "cle": "installations",
+   "niveau": 1,
+   "libelle": "Installations écran d'accueil (iPhone/Android en totaux)",
+   "finalite": "améliorer l'app",
+   "decision": "garder, couper ou améliorer une fonction",
+   "duree": "24 mois"
+  },
+  {
+   "cle": "parties",
+   "niveau": 1,
+   "libelle": "Parties lancées",
+   "finalite": "améliorer l'app",
+   "decision": "régler la difficulté",
+   "duree": "24 mois"
+  },
+  {
+   "cle": "niveaux_gagnes",
+   "niveau": 1,
+   "libelle": "Niveaux gagnés pour la première fois",
+   "finalite": "améliorer l'app",
+   "decision": "régler la difficulté",
+   "duree": "24 mois"
+  },
+  {
+   "cle": "vote_nom",
+   "niveau": 1,
+   "libelle": "Votes pour le nom du jeu",
+   "valeurs": [
+    "resistance-potager",
+    "maquis-potager",
+    "graines-maquis",
+    "potager-libre",
+    "hors-potager",
+    "pas-de-nazes",
+    "fleurs-resistance"
+   ],
+   "finalite": "améliorer l'app",
+   "decision": "choisir le nom du jeu",
+   "duree": "24 mois"
+  },
+  {
+   "cle": "progression",
+   "niveau": 2,
+   "libelle": "Fleurs gagnées à chaque niveau (si connecté·e)",
+   "finalite": "service du compte",
+   "decision": "retrouver sa progression sur un autre appareil",
+   "duree": "durée du compte"
+  },
+  {
+   "cle": "compte_id",
+   "niveau": 2,
+   "libelle": "Identifiant et e-mail du compte xlndr lab (si connecté·e)",
+   "finalite": "service du compte",
+   "decision": "garder la progression et ouvrir la suite du jeu",
+   "duree": "durée du compte"
+  }
+ ],
+ "progression": {
+  "taille": 200,
+  "max": 3
+ }
+}
