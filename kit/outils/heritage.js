@@ -25,9 +25,11 @@ function lister(dir, base) {
     return d.name === 'node_modules' || d.name.startsWith('.') ? [] : d.isDirectory() ? lister(path.join(dir, d.name), r) : [r];
   });
 }
-/** Envoi direct (accord du pilote, app par app) : des totaux anonymes, envoyés quand on quitte l'app, et au plus les données du service du compte (niveau 2, demandées par la personne qui se connecte, donc sans consentement). À la place de la fenêtre, le bandeau « Mesure anonyme » informe et permet de refuser. */
+/** Seules données de niveau 2 permises sans fenêtre à côté de l'envoi direct : celles du compte, demandées par la personne qui se connecte. En ajouter une = accord du pilote. */
+const DU_COMPTE = ['compte_id', 'progression'];
+/** Envoi direct (accord du pilote, app par app) : des totaux anonymes, envoyés quand on quitte l'app, et au plus les données de DU_COMPTE, qui ne passent jamais par cet envoi. À la place de la fenêtre, le bandeau « Mesure anonyme » informe et permet de refuser. */
 function avecBandeau(fiche, col) {
-  return !fiche.serveur && !!col && col.envoi_auto_n1 === true && col.envoi_direct === true && Array.isArray(col.donnees) && col.donnees.some(d => d.niveau === 1) && col.donnees.every(d => d.niveau === 1 || d.niveau === 2);
+  return !fiche.serveur && !!col && col.envoi_auto_n1 === true && col.envoi_direct === true && Array.isArray(col.donnees) && col.donnees.some(d => d.niveau === 1) && col.donnees.every(d => d.niveau === 1 || (d.niveau === 2 && DU_COMPTE.includes(d.cle)));
 }
 /** Rien à accepter : pas de serveur, seulement des totaux anonymes (niveau 1), et aucun envoi. Dans tout autre cas, ou au moindre doute, la fenêtre est obligatoire. */
 function sansFenetre(fiche, col) {
@@ -94,7 +96,7 @@ function controler(web) {
   if (!exc.consentement && socle.pieces.consentement && !socle.pieces.consentement.posee && /\bXlndrConsent\s*(\?\.|\.)/.test(tout)) e.push('Consentement : l’app appelle XlndrConsent alors que la fenêtre n’est pas posée (retirer cet appel)');
   if (!exc.droits && socle.pieces.droits.posee && (!dr || dr.app !== fiche.app)) e.push('kit/droits.json manque ou n’est pas celui de ' + fiche.app);
   if (!exc.droits && socle.pieces.droits.posee && dr) { const er = require('../modules/droits-calcul.js').controler(dr); er.forEach(x => e.push('kit/droits.json : ' + x)); }
-  if (col && col.envoi_direct === true && !avecBandeau(fiche, col)) e.push('collecte.json : « envoi_direct » demande l’envoi activé, aucune donnée de niveau 3 et pas de serveur');
+  if (col && col.envoi_direct === true && !avecBandeau(fiche, col)) e.push('collecte.json : « envoi_direct » demande l’envoi activé, seulement du niveau 1 (et les données du compte : ' + DU_COMPTE.join(', ') + ') et pas de serveur');
   const prog = socle.pieces.progression && socle.pieces.progression.posee;
   if (prog && !(socle.pieces.compte && socle.pieces.compte.posee)) e.push('Progression : elle demande le compte (option « compte »)');
   if (!!prog !== !!(col && col.progression && col.donnees.some(d => d.niveau === 2 && d.cle === 'progression'))) e.push('Progression : l’option de la fiche et la déclaration dans collecte.json (« progression » et donnée de niveau 2) vont ensemble');
