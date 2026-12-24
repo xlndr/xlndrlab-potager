@@ -57,6 +57,14 @@
    "duree": "24 mois"
   },
   {
+   "cle": "clic_boutique",
+   "niveau": 1,
+   "libelle": "Clics sur un article « Bientôt » de la boutique",
+   "finalite": "améliorer l'app",
+   "decision": "choisir les articles à créer",
+   "duree": "24 mois"
+  },
+  {
    "cle": "progression",
    "niveau": 2,
    "libelle": "Fleurs gagnées à chaque niveau (si connecté·e)",
