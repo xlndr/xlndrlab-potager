@@ -1,0 +1,2 @@
+/* Fabriqué par kit/outils/droits.js depuis kit/droits.json. Ne pas modifier à la main. */
+window.XLNDR_DROITS={"format":"xlndr-droits/v1","app":"fleurs-de-resistance","nom":"Fleurs de Résistance","avantages":[{"objet":"theme:pastel","nom":"Thème Pastel","depuis":"0.1.0","premium":false},{"objet":"theme:game-boy","nom":"Thème Vert de poche","depuis":"0.1.0","premium":false},{"objet":"pack:chapeaux","nom":"Chapeaux des plantes","depuis":"0.1.0","premium":false}]};

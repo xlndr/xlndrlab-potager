@@ -2,7 +2,7 @@
  "format": "xlndr-app/v1",
  "app": "fleurs-de-resistance",
  "nom": "Fleurs de Résistance",
- "version": "0.4.1",
+ "version": "0.5.0",
  "adresse": "potager.xlndrlab.online",
  "origines": [
   "https://potager.xlndrlab.online"
@@ -14,10 +14,18 @@
  "options": [
   "nouveautes",
   "compte",
-  "progression"
+  "progression",
+  "themes",
+  "droits",
+  "boutique"
  ],
  "sans_compte": "les 3 premiers niveaux",
  "nouveautes": [
+  [
+   "2026-12-24",
+   "🛍️",
+   "Une boutique de thèmes arrive : tu peux déjà la regarder, rien ne se paie."
+  ],
   [
    "2026-12-24",
    "🏘️",

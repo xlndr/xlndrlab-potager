@@ -1,0 +1,8 @@
+{
+  "id": "fleurs-de-resistance",
+  "nom": "Fleurs de Résistance",
+  "description": "Identité du potager : vert profond, rouge coquelicot, jaune pissenlit.",
+  "acces": "base",
+  "barre": "#23361f",
+  "apercu": ["#23361f", "#e0463c", "#ffd23f", "#37a84a"]
+}
