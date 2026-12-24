@@ -2,7 +2,7 @@
  "format": "xlndr-app/v1",
  "app": "fleurs-de-resistance",
  "nom": "Fleurs de Résistance",
- "version": "0.3.0",
+ "version": "0.4.0",
  "adresse": "potager.xlndrlab.online",
  "origines": [
   "https://potager.xlndrlab.online"
@@ -18,6 +18,11 @@
  ],
  "sans_compte": "les 3 premiers niveaux",
  "nouveautes": [
+  [
+   "2026-12-24",
+   "🏘️",
+   "Le chapitre 2 commence : 3 niveaux dans le quartier, du trottoir au marché."
+  ],
   [
    "2026-12-23",
    "🌱",
