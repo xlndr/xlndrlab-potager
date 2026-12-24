@@ -1,7 +1,7 @@
 /* xlndr lab · boutique v1.0.0 (identique dans chaque app). Une seule vitrine pour tous les articles d'une app : thèmes, chapitres, packs, objets, pixous.
  * Un bouton data-xs="boutique" l'ouvre. Rien n'est recopié par app : la liste vient de kit/droits.js (catalogue), de l'index des thèmes et des offres ouvertes sur le compte.
  * Avant le SIREN : aucun paiement. Une offre en pixous ouverte par le pilote se débloque pour de vrai (XlndrPixous.debloquer) ; sans offre, l'article est « Bientôt ».
- * Un article « Bientôt » touché envoie l'évènement « xs-boutique-clic » { objet } ; il est compté (XlndrLabo, niveau 1) seulement si l'app a déclaré la clé « clic_boutique » dans collecte.json.
+ * Un article « Bientôt » touché envoie l'évènement « xs-boutique-clic » { objet } ; il est compté (XlndrLabo, niveau 1) seulement si l'app a déclaré la clé « clic_boutique » (avec la liste de ses articles en « valeurs », theme:pastel s'écrit theme-pastel) dans collecte.json.
  * Rangement par préfixe de l'objet : theme: (index du kit) · chapitre: · pack: · le reste = « Objets ». Rien ne s'affiche tant qu'un rayon est vide.
  * Sans compte : on regarde, on essaie un thème ; posséder demande le compte. Hors ligne : on voit ce qu'on possède, l'achat dit de se reconnecter. */
 (function () {
@@ -19,7 +19,7 @@
   }
   function compter(objet) {
     try { window.dispatchEvent(new CustomEvent('xs-boutique-clic', { detail: { objet: objet } })); } catch (e) {}
-    if (window.XlndrLabo && window.XlndrLabo.compter) try { window.XlndrLabo.compter('clic_boutique'); } catch (e) {} // refusé à l'envoi si l'app ne l'a pas déclarée
+    if (window.XlndrLabo && window.XlndrLabo.compter) try { window.XlndrLabo.compter('clic_boutique.' + String(objet).replace(/[^a-z0-9_-]/g, '-')); } catch (e) {} // une clé par article (theme:pastel devient theme-pastel) ; jamais envoyée si l'app ne l'a pas déclarée
   }
   function carte(a, rafraichir) {
     var e = etat(a.objet), c = el('div', 'display:flex;gap:10px;align-items:center;border:3px solid var(--xk-encre,#0f0d1a);padding:8px;margin:8px 0'), t = el('div', 'flex:1;min-width:0');
