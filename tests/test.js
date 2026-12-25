@@ -12,10 +12,21 @@ const bot=`(n)=>{const rnd=Math.random;neuf(n);const V=NIVEAUX[n];let pl=0;for(l
  if(!fait&&V.plantes.includes('bouton')&&nb('bouton')<4){for(let l=0;l<L;l++)if(mettre('bouton',0,l))break;fait=1}
  if(!fait){let l=pl++%L;mettre('pissenlit',1,l)||mettre('chataigne',3,l)||mettre('ortie',2,l)||poser('pissenlit',[2,0],l)}}
  return {g:S.ko>=S.ordre.length,L,velos:S.velos.reduce((a,b)=>a+b),t:Math.round(S.t),ko:S.ko}}`;
+async function jouerTuto(p,nom){const vues=[];let bas=-999;const etat=()=>p.evaluate(()=>S&&({e:S.etape,etat:S.etat,c:S.guide&&S.guide.carte,cible:S.guide&&S.guide.cible,col:S.guide&&S.guide.c,g:S.gouttes[0],suite:!document.querySelector('#suite').hidden,nazes:S.nazes.map(n=>n.l),pris:S.plantes.filter(p=>p.k==='pissenlit').map(p=>p.l),bas:Math.max(document.documentElement.scrollHeight,Math.round(document.querySelector('#cartes').getBoundingClientRect().bottom))-innerHeight}));
+ const toucher=async(x,y)=>{const b=await p.locator('#jeu').boundingBox(),w=await p.evaluate(()=>[cv.width,cv.height]);await p.mouse.click(b.x+x*b.width/w[0],b.y+y*b.height/w[1])};
+ await p.click('#niveaux button');const titre=await p.textContent('#fin h1');await p.click('#oui');
+ for(let i=0;i<400;i++){const s=await etat();if(s.etat!=='joue')break;if(!vues.includes(s.e)){vues.push(s.e);bas=Math.max(bas,s.bas);await p.waitForTimeout(80);await p.screenshot({path:`/home/user/w/${nom}_tuto${s.e}.png`});
+   if(s.e===1){await toucher(100,80);if((await etat()).e!==1)throw new Error('tutoriel : un geste non demandé fait avancer')}}
+  if(s.suite)await p.click('#suite');else if(s.c)await p.click('.carte[data-k='+s.c+']');else if(s.cible==='case')await toucher(20+s.col*32+16,80);else if(s.g&&s.g.y>5)await toucher(s.g.x+3,s.g.y+4);
+  else if(s.e===8){const l=s.nazes.find(l=>!s.pris.includes(l));if(l!==undefined)await toucher(20+32+16,l*32+16)}
+  await p.evaluate(()=>{for(let i=0;i<4;i++)pas(.05)});await p.waitForTimeout(30)}
+ const r={titre,vues:vues.length,fin:await p.textContent('#fin h1'),bas,fleurs:await p.evaluate(()=>partie.fleurs.some(f=>f))};await p.click('#oui');await p.waitForTimeout(100);r.apres=await p.textContent('#fin h1');await p.evaluate(()=>menu());return r}
 (async()=>{const b=await chromium.launch();
 for(const [nom,o] of [['pixel7',devices['Pixel 7']],['modeste',{viewport:{width:360,height:640},deviceScaleFactor:2,hasTouch:true,isMobile:true}],['iphone13',{...devices['iPhone 13'],defaultBrowserType:undefined}],['paysage',{viewport:{width:740,height:360},deviceScaleFactor:3,hasTouch:true,isMobile:true}],['pc',{viewport:{width:1280,height:720}}]]){
  const cx=await b.newContext(o),p=await cx.newPage(),err=[],ext=[];p.on('pageerror',e=>err.push(e.message));p.on('console',m=>m.type()==='error'&&err.push(m.text()));const OFFRES=/^https:\/\/compte\.xlndrlab\.online\/api\/pixous\/offres\?app=fleurs-de-resistance$/; /* seule requête externe permise : la liste des offres de la boutique (GET sans donnée perso), simulée ici : aucune sortie réelle */ await p.route(OFFRES,r=>r.fulfill({status:200,headers:{'access-control-allow-origin':'*','content-type':'application/json'},body:'{"offres":[]}'}));p.on('request',r=>{if(!OFFRES.test(r.url())&&!r.url().startsWith('http://localhost:8130')&&!r.url().startsWith('data:'))ext.push(r.url())});
  await p.goto('http://localhost:8130/');await p.waitForSelector('#niveaux button');await p.waitForTimeout(300);await p.screenshot({path:`/home/user/w/${nom}_menu.png`});
+ // le tutoriel, proposé à la première partie, joué au doigt du début à la fin
+ const tuto=await jouerTuto(p,nom);
  await p.click('#niveaux button');await p.waitForTimeout(150);await p.screenshot({path:`/home/user/w/${nom}_intro.png`});await p.click('#oui');await p.waitForTimeout(300);
  const bx=await p.locator('#jeu').boundingBox();const [COL,LI]=await p.evaluate(()=>[COL,L]);const pt=(c,l)=>[bx.x+bx.width*(20+32*c+16)/(20+32*COL),bx.y+bx.height*(l+.5)/LI];
  await p.mouse.click(...pt(1,2));await p.waitForTimeout(100);
@@ -27,6 +38,7 @@ for(const [nom,o] of [['pixel7',devices['Pixel 7']],['modeste',{viewport:{width:
  if(nom==='pixel7'){const vide=await p.evaluate(()=>{let g=0;for(let k=0;k<20;k++){neuf(0);for(let i=0;i<4000&&S.etat==='joue';i++)pas(.1);g+=S.ko>=S.ordre.length}return g+' gagnés sur 20'});console.log('sans defense',vide);
   await p.evaluate(()=>{neuf(0);S.ko=S.ordre.length;S.i=99;pas(.01)});await p.reload();await p.waitForSelector('#niveaux button');console.log('reprise',await p.evaluate(()=>[localStorage.getItem('fleurs-de-resistance-v1'),[...document.querySelectorAll('#niveaux button')].filter(b=>!b.disabled).length]))
   await p.evaluate(()=>localStorage.setItem('fleurs-de-resistance-v1','{"fleurs":["<b>",99]}'));await p.reload();await p.waitForSelector('#niveaux button');console.log('stockage abime',await p.evaluate(()=>partie.fleurs.join()))}
+ if(tuto.vues!==9||tuto.fin!=='Tu sais jouer !'||tuto.bas>0||tuto.fleurs)process.exitCode=1;console.log('tutoriel',JSON.stringify(tuto));
  if(err.length||ext.length||e1.n!==1||e1.ros!==100+(LI-5)*50||e1.depasse>0||/\b[0-8]\/12/.test(String(res)))process.exitCode=1;
  console.log(nom,'lignes',LI,JSON.stringify(e1),'err',err,'ext',ext,res);await cx.close()}
 await b.close();process.exit(process.exitCode||0)})().catch(e=>{console.error(e);process.exit(1)});

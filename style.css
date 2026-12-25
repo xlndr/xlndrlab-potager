@@ -21,6 +21,9 @@ button:focus-visible{outline:3px solid var(--xk-accent-3);outline-offset:2px}
 .carte canvas{width:48px;height:48px;image-rendering:pixelated}
 .carte.sel{border-color:var(--xk-accent);background:var(--xk-accent-2)}
 .carte.cher{opacity:.5}
+/* tutoriel : la carte à toucher */
+.carte.guide{outline:4px solid var(--xk-accent-3);outline-offset:1px;animation:guide .7s steps(2) infinite}@keyframes guide{50%{outline-color:#fff}}@media (prefers-reduced-motion:reduce){.carte.guide{animation:none}}
+#suite{margin-left:auto;flex:none;min-height:48px;padding:8px 14px;font-weight:700;background:var(--xk-accent);color:var(--xk-encre)}
 #fin{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:20px}
 #fin.on{display:flex}
 #fin>div{background:var(--xk-papier);color:var(--xk-encre);border-radius:10px;padding:20px;max-width:360px;text-align:center}
@@ -43,7 +46,7 @@ button:focus-visible{outline:3px solid var(--xk-accent-3);outline-offset:2px}
 .grille button small{display:block;font-size:12px;margin-top:2px;white-space:nowrap}
 .grille button:disabled{opacity:.45;cursor:default}
 .grille button.gagne{background:#9be29f}.grille button.suite{background:var(--xk-accent-2)}
-#vote,#vraies{min-height:44px;padding:8px 16px;font-weight:700}
+#vote,#vraies,#tuto{min-height:44px;padding:8px 16px;font-weight:700}
 /* le bandeau « Mesure anonyme » attend au menu : il ne cache jamais la partie */
 #menu[hidden]~#xn1{display:none!important}
 #choix button{width:100%}#fin #choix button:not(.doux){background:var(--xk-accent-2);color:var(--xk-encre);padding:8px 12px}
