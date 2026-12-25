@@ -2,7 +2,7 @@
  "format": "xlndr-app/v1",
  "app": "fleurs-de-resistance",
  "nom": "Fleurs de Résistance",
- "version": "0.9.0",
+ "version": "0.9.1",
  "adresse": "potager.xlndrlab.online",
  "origines": [
   "https://potager.xlndrlab.online"
