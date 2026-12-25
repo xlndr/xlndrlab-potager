@@ -19,8 +19,6 @@ const REFAITS = [
 ];
 const HOTES = ['compte.xlndrlab.online', 'catalogue.xlndrlab.online', 'liens.xlndrlab.online', 'ko-fi.com', 'www.w3.org', 'localhost'];
 
-/** Un fichier de sources (champ « sources » de la fiche) peut citer des adresses, à condition de ne faire que des liens à toucher : ni appel réseau, ni contenu chargé, ni départ automatique. */
-const CHARGE = /fetch|XMLHttpRequest|WebSocket|EventSource|sendBeacon|\bimport\s*\(|\bImage\b|\bWorker\b|innerHTML|outerHTML|insertAdjacentHTML|document\.write|\.src\b|srcset|setAttribute|url\(|location|window\.open|\.click\(|\.submit\(|http:\/\/|wss?:\/\/|<(?:script|iframe|img|link)|["'`](?:script|iframe|img|link|object|embed|video|audio|form)["'`]/;
 function lister(dir, base) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap(d => {
     const r = base ? base + '/' + d.name : d.name;
@@ -86,11 +84,6 @@ function controler(web) {
   for (const [f, t] of textes) {
     for (const [piece, re, dit] of REFAITS) if (!exc[piece] && re.test(t)) e.push(f + ' : ' + dit);
     // Toute adresse absolue, où qu'elle soit écrite. Dans la page légale, les liens cliquables sont permis.
-    if (f === fiche.sources) {
-      const m = CHARGE.exec(t); if (m) e.push(f + ' : un fichier de sources ne fait que des liens à toucher (trouvé : ' + m[0] + ')');
-      if (!t.includes("rel='noopener noreferrer'") || !t.includes("target='_blank'")) e.push(f + ' : les liens s’ouvrent à part, sans dire d’où on vient (target=\'_blank\', rel=\'noopener noreferrer\')');
-      continue;
-    }
     if (!exc.hote) for (const m of (f === 'legal.html' ? t.replace(/<a\b[^>]*>/g, '') : t).matchAll(/(?:https?|wss?):\/\/([a-z0-9.-]+)|(?:src|href)=["']\/\/([a-z0-9.-]+)|(?:@import\s*["']?|url\(\s*["']?)\/\/([a-z0-9.-]+)/gi)) {
       const h = (m[1] || m[2] || m[3]).toLowerCase(); if (!HOTES.includes(h) && h !== fiche.adresse) e.push(f + ' : adresse inconnue du socle (' + h + ')');
     }

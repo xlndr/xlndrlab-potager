@@ -71,7 +71,7 @@ function hud(){$('#rosee').textContent='💧 '+S.rosee;$('#vague i').style.width
 function dire(k,nom,txt){const c=$('#dit canvas').getContext('2d');c.clearRect(0,0,T,T);c.drawImage(IMG[k],k==='velo'?T:0,0,T,T,0,0,T,T);$('#dit b').textContent=nom;$('#dit span').textContent=txt}
 function boite(h,p,b,f,tetes,g,gt){const d=$('#fin');d.querySelector('h1').textContent=h;d.querySelector('p').textContent=p;const x=$('#oui'),y=$('#non'),z=$('#face');x.textContent=b;x.onclick=f;
  y.hidden=!g;y.textContent=gt||'Retour aux niveaux';y.onclick=g||null;z.textContent=$('#choix').textContent='';for(const k of tetes||[]){const c=document.createElement('canvas');c.width=c.height=T;c.getContext('2d').drawImage(IMG[k],0,0,T,T,0,0,T,T);z.append(c)}d.className='on';x.focus()}
-function pause(){if(!S||S.etat!=='joue')return;S.etat='pause';boite('Pause','Les Nazes attendent. Ils en profitent pour se perdre.','Reprendre',()=>{S.etat='joue';fermer()},[],menu);const n=N;if(passable(n))enPlus('Passer ce niveau',()=>passer(n));enPlus('📖 Vraies phrases ?',()=>VRAIES.ouvrir())}
+function pause(){if(!S||S.etat!=='joue')return;S.etat='pause';boite('Pause','Les Nazes attendent. Ils en profitent pour se perdre.','Reprendre',()=>{S.etat='joue';fermer()},[],menu);const n=N;if(passable(n))enPlus('Passer ce niveau',()=>passer(n))}
 function fin(g){S.etat='fini';const n=N;if(!g){boite('Le potager est envahi…',"Un Naze est entré dans la maison. "+(NIVEAUX[n].plantes.includes('chataigne')?"Mets une châtaigne devant, et des pissenlits derrière.":"Plante d'abord des boutons d'or, puis un pissenlit par ligne."),'Réessayer',()=>neuf(n),[S.dernier||'compteur'],menu);if(passable(n))enPlus('Passer ce niveau, je le referai plus tard',()=>passer(n));return}
  const v=S.velos.filter(x=>x).length,f=v===L?3:v>=3?2:1,avant=partie.fleurs[n];partie.fleurs[n]=Math.max(f,avant);garder();if(window.XlndrProgression)XlndrProgression.envoyer();if(!avant)mesurer('niveaux_gagnes');
  const t='🌼'.repeat(f)+' sur 3\n'+(f===3?"Mémé n'a même pas eu à sortir son vélo.":'Garde tous les vélos de Mémé pour avoir 3 fleurs.');
@@ -132,7 +132,7 @@ function dessine(){if(!S)return;cx.drawImage(sol,0,0);
 function boucle(t){const dt=Math.min(.1,(t-dernier)/1000);dernier=t;pas(dt);if(S&&S.ko!==boucle.k){boucle.k=S.ko;hud()}dessine();requestAnimationFrame(boucle)}
 async function depart(){partie=lirePartie();
  await Promise.all(IMAGES.map(k=>new Promise((r,non)=>{const i=new Image;i.onerror=non;i.onload=()=>{IMG[k]=i;const c=document.createElement('canvas');c.width=i.width;c.height=T;const x=c.getContext('2d');x.drawImage(i,0,0);x.globalCompositeOperation='source-in';x.fillStyle='#fff';x.fillRect(0,0,i.width,T);BLANC[k]=c;r()};i.src='img/'+k+'.png'})));
- cv.addEventListener('pointerdown',toucher);$('#pause').onclick=pause;$('#vote').onclick=voter;$('#vraies').onclick=()=>VRAIES.ouvrir();addEventListener('resize',()=>{if(S)taille()});
+ cv.addEventListener('pointerdown',toucher);$('#pause').onclick=pause;$('#vote').onclick=voter;addEventListener('resize',()=>{if(S)taille()});
  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});menu();requestAnimationFrame(boucle);
  addEventListener('xs-droits',auCompte);auCompte();
  if(window.XlndrProgression)XlndrProgression.suivre(()=>partie.fleurs.slice(),l=>{partie.fleurs=partie.fleurs.map((f,i)=>Math.max(f,Math.min(3,l[i]||0)));garder();if(!S&&!$('#fin').className)menu()})}
