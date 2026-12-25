@@ -11,7 +11,7 @@ CHAPITRES.push({nom:'Le quartier',niveaux:[
  {nom:'La laverie',plantes:['pissenlit','bouton','chataigne','ortie'],ordre:'tctqttcttrqttcttqttrtt',rosee:225,rythme:0.52,mot:"Ils ont apporté leurs pots. Un bon essorage, et ça repart."},
  {nom:'Le square',plantes:['pissenlit','bouton','chataigne','ortie'],ordre:'cqctqcrqtcqcrtqcqtrcqctq',rosee:150,rythme:0.38,ciel:3,mot:"La fontaine déborde de rosée. Ramasse tout ce que tu peux !"},
  {nom:'Le kiosque à journaux',plantes:['pissenlit','bouton','chataigne','ortie'],ordre:'rcqrqcrtcrqrcqrtcrqrcq',rosee:200,rythme:0.5,mot:"Les Crieurs ont trouvé le kiosque. Vise les pupitres d'abord."},
- {nom:"L'escalier",plantes:['pissenlit','bouton','chataigne','ortie'],ordre:'cqctcqrtcqtcqrctqcrtqc',rosee:200,rythme:0.48,pierres:[[0,0],[1,1],[2,2],[3,3],[4,4]],mot:"Une marche par ligne. Aucune ligne ne se défend pareil."},
+ {nom:"L'escalier",plantes:['pissenlit','bouton','chataigne','ortie'],ordre:'cqctcqrtcqtcqrctqcrtqc',rosee:200,rythme:0.48,pierres:[[0,0],[1,1],[2,2],[3,3],[4,4],[3,5]],mot:"Une marche par ligne. Aucune ligne ne se défend pareil."},
  {nom:'La cantine',plantes:['pissenlit','chataigne','ortie'],ordre:'cqtcqcrtqcqtcrqctqcrtq',rosee:475,rythme:0.52,ciel:3.2,mot:"Les boutons d'or aident en cuisine. Compte sur les gouttes du ciel."},
  {nom:"L'impasse",plantes:['pissenlit','bouton','chataigne'],ordre:'cqctqccqtcqctqccqtcqct',rosee:175,rythme:0.44,mot:"Les orties gardent l'autre rue. Ici, la châtaigne tient bon."},
  {nom:'Le talus de la gare',plantes:['bouton','chataigne','ortie'],ordre:'cqccqtcqccrqtcqcqtcrq',rosee:250,rythme:0.54,mot:"Aucun pissenlit sur le talus. Les orties se battent, et elles adorent ça."},

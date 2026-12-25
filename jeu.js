@@ -1,7 +1,7 @@
 /* Fleurs de Résistance : moteur. Les textes, les plantes, les Nazes sont dans niveaux.js, les niveaux dans chapitres/. */
 'use strict';
 const NIVEAUX=CHAPITRES.flatMap(c=>c.niveaux);
-const T=32,L=5,MAISON=20,$=q=>document.querySelector(q);
+const T=32,MAISON=20,$=q=>document.querySelector(q);
 const IMAGES=['pissenlit','bouton','chataigne','ortie','compteur','critique','terreux','crieur','velo'];
 const CLE='fleurs-de-resistance-v1';
 const mesurer=c=>{try{window.XlndrLabo&&XlndrLabo.compter(c)}catch(e){}};
@@ -29,12 +29,14 @@ function auCompte(){if(!connecte()||!partie)return;try{localStorage.setItem(CLE_
  const n=attendu;retenir(-1);if(S||!IMG.velo)return;if(NIVEAUX[n]){try{XlndrCompte.fermer()}catch(e){}menu();presenter(n)}else if(!$('#fin').className)menu()}
 let partie;
 const cv=$('#jeu'),cx=cv.getContext('2d'),IMG={},BLANC={};
-let S=null,N=0,COL=5,sol,dernier=0;
+let S=null,N=0,COL=5,L=5,sol,dernier=0;
 
 function colonnes(){return innerWidth>innerHeight||innerWidth>700?8:5}
+// Le potager a 6 lignes quand l'écran a la place sans rapetisser les cases (tous les téléphones debout), 5 sinon. Fixé au début du niveau.
+const place=()=>innerHeight-(innerHeight<520?178:232),zoom=l=>{const d=devicePixelRatio||1,h=l*T;return Math.max(1,Math.floor(Math.min(innerWidth*d/(MAISON+COL*T),Math.max(place(),h)*d/h)))};
+function lignes(){return 6*T*zoom(6)/(devicePixelRatio||1)<=place()&&zoom(6)>=zoom(5)?6:5}
 function taille(){ // zoom entier en pixels physiques : chaque pixel du dessin garde la même taille
- const d=devicePixelRatio||1,w=MAISON+COL*T,h=L*T,reste=innerHeight-(innerHeight<520?178:232);
- const k=Math.max(1,Math.floor(Math.min(innerWidth*d/w,Math.max(reste,h)*d/h)));
+ const d=devicePixelRatio||1,w=MAISON+COL*T,h=L*T,k=zoom(L);
  cv.width=w;cv.height=h;cv.style.width=w*k/d+'px';cv.style.height=h*k/d+'px';cx.imageSmoothingEnabled=false}
 function fond(){sol=document.createElement('canvas');sol.width=MAISON+COL*T;sol.height=L*T;const c=sol.getContext('2d');let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;
  for(let y=0;y<L;y++)for(let x=0;x<COL;x++){c.fillStyle=(x+y)%2?'#7dc157':'#8ad064';c.fillRect(MAISON+x*T,y*T,T,T);
@@ -42,8 +44,9 @@ function fond(){sol=document.createElement('canvas');sol.width=MAISON+COL*T;sol.
  c.fillStyle='#c9a46b';c.fillRect(0,0,MAISON,L*T);for(let i=0;i<70;i++){c.fillStyle=r()>.5?'#b58f58':'#dbb97f';c.fillRect(r()*MAISON|0,r()*L*T|0,2,1)}
  c.fillStyle='#7d5a33';c.fillRect(MAISON-1,0,1,L*T)}
 function plante(k,c,l){const d=PLANTES[k];return {k,c,l,pv:d.pv,max:d.pv,att:k==='bouton'?5:.4,pose:0,flash:0}}
-function neuf(n){N=n;const V=NIVEAUX[n];COL=colonnes();S={col:COL,t:0,rosee:V.rosee,sel:V.plantes[0],plantes:[],nazes:[],graines:[],gouttes:[],effets:[],velos:Array(L).fill(1),i:0,prochain:9,ciel:V.ciel===0?Infinity:3,pierres:V.pierres||[],ko:0,etat:'joue',ordre:[...V.ordre].map(c=>CODE[c]),plantees:{},reponse:null,tour:0};
- for(const [k,c,l] of V.depart||[])S.plantes.push(plante(k,c,l));
+// Une sixième ligne : de quoi planter une fleur de plus au départ, et un Naze de plus pour cinq.
+function neuf(n){N=n;const V=NIVEAUX[n];COL=colonnes();L=lignes();S={col:COL,t:0,rosee:V.rosee+(L-5)*50,sel:V.plantes[0],plantes:[],nazes:[],graines:[],gouttes:[],effets:[],velos:Array(L).fill(1),i:0,prochain:9,ciel:V.ciel===0?Infinity:3,pierres:V.pierres||[],ko:0,etat:'joue',ordre:[...V.ordre+(L>5?V.ordre.slice(-Math.round(V.ordre.length/5)):'')].map(c=>CODE[c]),plantees:{},reponse:null,tour:0};
+ for(const [k,c,l] of V.depart||[])if(l<L)S.plantes.push(plante(k,c,l));
  fermer();$('#menu').hidden=true;cartes(V.plantes);taille();fond();dire(V.plantes[0],'Niveau '+numero(n)+' : '+V.nom,"Choisis une plante en bas, puis touche une case. Ramasse les gouttes !");hud();mesurer('parties')}
 function fermer(){$('#fin').className=''}
 function numero(n){for(const c of CHAPITRES){if(n<c.niveaux.length)return n+1;n-=c.niveaux.length}}

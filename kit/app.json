@@ -2,7 +2,7 @@
  "format": "xlndr-app/v1",
  "app": "fleurs-de-resistance",
  "nom": "Fleurs de Résistance",
- "version": "0.7.0",
+ "version": "0.8.0",
  "adresse": "potager.xlndrlab.online",
  "origines": [
   "https://potager.xlndrlab.online"
@@ -22,6 +22,11 @@
  "sources": "sources.js",
  "sans_compte": "les 3 premiers niveaux",
  "nouveautes": [
+  [
+   "2026-12-25",
+   "🌾",
+   "Le potager s'agrandit : une sixième ligne sur téléphone, avec un peu plus de rosée et de Nazes."
+  ],
   [
    "2026-12-25",
    "📖",
