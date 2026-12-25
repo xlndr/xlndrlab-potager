@@ -22,6 +22,6 @@ CHAPITRES.push({nom:'Le potager',niveaux:[
  {nom:'En direct du potager',plantes:['pissenlit','bouton','chataigne','ortie'],ordre:'crqcrqtcrqcrtqrcqrtcrq',rosee:175,rythme:0.5,mot:"Trop de pupitres. Casse-les vite, ils font courir les autres."},
  {nom:'Le coin des orties',plantes:['bouton','chataigne','ortie'],ordre:'cqccqtcqcqtccqrcqtcq',rosee:225,rythme:0.58,mot:"Pas de pissenlit ici. Les orties tiennent la ligne."},
  {nom:"L'orage",plantes:['pissenlit','bouton','chataigne','ortie'],ordre:'cqctqcrqtcqcrtqcqtrcqctqrcqt',rosee:150,rythme:0.36,ciel:3,mot:"Il pleut de la rosée, et il pleut des Nazes."},
- {nom:'Le mur de pierres',plantes:['pissenlit','bouton','chataigne','ortie'],ordre:'tcqrtcqtrcqttcrqtcqrttcqrt',rosee:225,rythme:0.68,pierres:[[0,0],[2,1],[0,2],[2,3],[0,4],[4,2]],mot:"Moins de place au fond, donc chaque case compte."},
- {nom:'La veille de la fête',plantes:['pissenlit','bouton','chataigne','ortie'],ordre:'cqctrcqtqcrtqctqrctqcrtqcqtrcqtrcq',rosee:200,rythme:0.46},
- {nom:'La fête du potager',plantes:['pissenlit','bouton','chataigne','ortie'],ordre:'ccqtcqrtcqctrqctqrtcqcrtqtcqrtcqtrcqrtqc',rosee:225,rythme:0.42,mot:"Le dernier effort avant la fête. Tout le potager compte sur toi !"}]});
+ {nom:'Le mur de pierres',plantes:['pissenlit','bouton','chataigne','ortie'],ordre:'tcqrtcqtrcqttcrqtcqrttcqrt',rosee:200,rythme:0.58,pierres:[[0,0],[2,1],[0,2],[2,3],[0,4],[4,2]],mot:"Moins de place au fond, donc chaque case compte."},
+ {nom:'La veille de la fête',plantes:['pissenlit','bouton','chataigne','ortie'],ordre:'cqctrcqtqcrtqctqrctqcrtqcqtrcqtrcq',rosee:175,rythme:0.39},
+ {nom:'La fête du potager',plantes:['pissenlit','bouton','chataigne','ortie'],ordre:'ccqtcqrtcqctrqctqrtcqcrtqtcqrtcqtrcqrtqc',rosee:175,rythme:0.36,mot:"Le dernier effort avant la fête. Tout le potager compte sur toi !"}]});
