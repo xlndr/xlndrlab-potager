@@ -14,7 +14,7 @@
   function etat(objet) {
     if (P() && P().possede(objet)) return { cle: 'moi', txt: 'À moi ✓' };
     var o = P() && P().offre(objet);
-    if (o) return { cle: 'offre', txt: o.prix + ' pixous', offre: o };
+    if (o) return { cle: 'offre', txt: o.prix + ' jetons', offre: o };
     return { cle: 'bientot', txt: 'Bientôt' };
   }
   function compter(objet) {
@@ -50,7 +50,7 @@
       var tete = el('div', 'display:flex;justify-content:space-between;align-items:center;gap:8px'); tete.appendChild(el('b', 'font-size:18px', '🛍 Boutique'));
       var x = el('button', 'min-width:44px;min-height:44px;font:inherit;cursor:pointer', '✕'); x.type = 'button'; x.setAttribute('aria-label', 'Fermer'); x.addEventListener('click', fermer); tete.appendChild(x); corps.appendChild(tete);
       var s = P() ? P().solde() : 0, co = window.XlndrCompte && window.XlndrCompte.etat && window.XlndrCompte.etat();
-      corps.appendChild(el('p', 'margin:6px 0;opacity:.85', co && co.connecte !== false && P() && P().etat().connecte ? 'Mes pixous : ' + s : 'Pour posséder un article, crée ton compte xlndr lab (gratuit). Tu peux regarder et essayer sans.'));
+      corps.appendChild(el('p', 'margin:6px 0;opacity:.85', co && co.connecte !== false && P() && P().etat().connecte ? 'Mes jetons : ' + s : 'Pour posséder un article, crée ton compte xlndr lab (gratuit). Tu peux regarder et essayer sans.'));
       var tout = articles(themes), vide = true;
       RAYONS.forEach(function (r) {
         var l = tout.filter(function (a) { return rayon(a.objet) === r[0]; }); if (!l.length) return; vide = false;
@@ -58,7 +58,7 @@
         l.forEach(function (a) { corps.appendChild(carte(a, function () { dessiner(themes); })); });
       });
       if (vide) corps.appendChild(el('p', null, 'Rien à vendre ici pour l\'instant.'));
-      corps.appendChild(el('small', 'display:block;margin-top:12px;opacity:.75', 'Avant l\'ouverture de la boutique, rien ne se paie : les prix en pixous sont offerts par le lab. Jamais de tirage au sort.'));
+      corps.appendChild(el('small', 'display:block;margin-top:12px;opacity:.75', 'Avant l\'ouverture de la boutique, rien ne se paie : les prix en jetons sont offerts par le lab. Jamais de tirage au sort.'));
     }
     dlg.appendChild(corps); dlg.addEventListener('cancel', function (e) { e.preventDefault(); fermer(); });
     document.body.appendChild(dlg); if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
