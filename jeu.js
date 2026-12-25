@@ -8,12 +8,19 @@ const mesurer=c=>{try{window.XlndrLabo&&XlndrLabo.compter(c)}catch(e){}};
 function lirePartie(){let f=[];try{f=JSON.parse(localStorage.getItem(CLE)).fleurs}catch(e){}
  return {fleurs:NIVEAUX.map((_,i)=>Math.min(3,Math.max(0,Math.floor(Number(Array.isArray(f)&&f[i])||0))))}}
 function garder(){try{localStorage.setItem(CLE,JSON.stringify(partie))}catch(e){}}
+// Niveau passé : il ouvre le suivant et reste jouable, sans fleur. Gardé sur ce téléphone seulement : le compte ne garde que les fleurs, et un niveau gagné plus loin y reste ouvert de toute façon.
+const CLE_PASSES='fleurs-de-resistance-passes';
+let passes=[];try{passes=JSON.parse(localStorage.getItem(CLE_PASSES))}catch(e){}passes=new Set(Array.isArray(passes)?passes.filter(n=>Number.isInteger(n)&&n>=0&&n<NIVEAUX.length):[]);
+const passable=n=>!partie.fleurs[n]&&n+1<NIVEAUX.length;
+function passer(n){passes.add(n);try{localStorage.setItem(CLE_PASSES,JSON.stringify([...passes]))}catch(e){}menu();presenter(n+1)}
+// Sous les boutons d'une boîte : un choix de plus, discret.
+function enPlus(t,f){const b=document.createElement('button');b.textContent=t;b.className='doux';b.onclick=f;$('#choix').append(b)}
 // Le compte ouvre la suite. Un téléphone connecté une fois garde le jeu ouvert, même hors ligne ou déconnecté : on ne reprend jamais un niveau.
 const SANS_COMPTE=3,CLE_COMPTE='fleurs-de-resistance-compte';
 const connecte=()=>!!(window.XlndrCompte&&XlndrCompte.etat().connecte);
 function ouvert(n){if(n<SANS_COMPTE||partie.fleurs[n]||!window.XlndrCompte||connecte())return true;try{return localStorage.getItem(CLE_COMPTE)==='1'}catch(e){return false}}
 let attendu=-1;const retenir=n=>{attendu=n;try{n<0?sessionStorage.removeItem(CLE_COMPTE):sessionStorage.setItem(CLE_COMPTE,n)}catch(e){}};
-function inscrire(n){boite(n===SANS_COMPTE?NIVEAUX[n-1].nom+' : sauvé !':'La suite avec ton compte',
+function inscrire(n){boite(n===SANS_COMPTE&&partie.fleurs[n-1]?NIVEAUX[n-1].nom+' : sauvé !':'La suite avec ton compte',
  'Pour continuer le potager, crée ton compte xlndr lab. Il est gratuit : un email, un code, pas de mot de passe.\n\n'+(window.XlndrProgression?'Ta progression te suit sur tous tes appareils.':'Ta progression reste sur ce téléphone.'),
  'Créer mon compte ou me connecter',()=>{if(navigator.onLine===false)return boite('Pas de réseau','Il faut du réseau une seule fois, pour te connecter. Après, tu peux jouer hors ligne.','Retour aux niveaux',menu,['compteur']);retenir(n);menu();XlndrCompte.ouvrir()},
  ['pissenlit','bouton','chataigne'],()=>{retenir(-1);menu()},'Plus tard')}
@@ -46,11 +53,11 @@ function voter(){let deja='';try{deja=localStorage.getItem('fleurs-de-resistance
  if(window.XlndrN1&&XlndrN1.refuse())return boite('Trouve le nom du jeu','Tu as choisi de ne pas être compté·e, donc ton vote ne peut pas partir. Tu peux changer avec « Mesure anonyme », en bas du menu.','Retour',menu,['bouton']);
  boite('Trouve le nom du jeu','Un seul vote, anonyme. Lequel te plaît le plus ?','Plus tard',menu,[]);const z=$('#choix');
  for(const k in NOMS){const b=document.createElement('button');b.textContent=NOMS[k];b.onclick=()=>{try{localStorage.setItem('fleurs-de-resistance-vote',k)}catch(e){}mesurer('vote_nom.'+k);voter()};z.append(b)}}
-function menu(){S=null;fermer();const m=$('#niveaux');m.textContent='';const suite=partie.fleurs.findIndex(f=>!f);
+function menu(){S=null;fermer();const m=$('#niveaux');m.textContent='';const fait=n=>partie.fleurs[n]||passes.has(n);let suite=partie.fleurs.findIndex((f,n)=>!fait(n));if(suite<0)suite=partie.fleurs.findIndex(f=>!f);
  let i=0;for(const [ch,C] of CHAPITRES.entries()){const h=document.createElement('h2'),g=document.createElement('div'),d=i,f=partie.fleurs.slice(d,d+C.niveaux.length);
   h.textContent='Chapitre '+(ch+1)+' · '+C.nom;const s=document.createElement('small');s.textContent=f.filter(x=>x).length+' sur '+f.length+' · 🌼 '+f.reduce((x,y)=>x+y,0);h.append(s);g.className='grille';
-  for(const v of C.niveaux){const n=i++,b=document.createElement('button'),e=document.createElement('small'),k=partie.fleurs[n];b.disabled=n>0&&!partie.fleurs[n-1]&&!k;b.className=n===suite?'suite':k?'gagne':'';
-   b.textContent=n-d+1;e.textContent=b.disabled?'🔒':k?'🌼'.repeat(k):ouvert(n)?'Jouer':'Compte';b.setAttribute('aria-label','Niveau '+(n-d+1)+', '+v.nom+(b.disabled?', fermé':k?', '+k+' fleurs sur 3':ouvert(n)?', à jouer':', avec un compte gratuit'));b.append(e);b.onclick=()=>presenter(n);g.append(b)}
+  for(const v of C.niveaux){const n=i++,b=document.createElement('button'),e=document.createElement('small'),k=partie.fleurs[n];b.disabled=n>0&&!fait(n-1)&&!fait(n);b.className=n===suite?'suite':k?'gagne':'';
+   b.textContent=n-d+1;e.textContent=b.disabled?'🔒':k?'🌼'.repeat(k):passes.has(n)&&ouvert(n)?'À refaire':ouvert(n)?'Jouer':'Compte';b.setAttribute('aria-label','Niveau '+(n-d+1)+', '+v.nom+(b.disabled?', fermé':k?', '+k+' fleurs sur 3':passes.has(n)?', passé, à refaire':ouvert(n)?', à jouer':', avec un compte gratuit'));b.append(e);b.onclick=()=>presenter(n);g.append(b)}
   m.append(h,g)}
  const c=$('#affiche').getContext('2d');c.imageSmoothingEnabled=false;c.clearRect(0,0,160,40);['velo','pissenlit','bouton','chataigne','ortie'].forEach((k,i)=>c.drawImage(IMG[k],k==='velo'?T:0,0,T,T,i*T,6,T,T));$('#menu').hidden=false}
 // Avant un niveau : la nouvelle tête, sa ruse, et l'idée de la plante qui lui répond.
@@ -64,8 +71,8 @@ function hud(){$('#rosee').textContent='💧 '+S.rosee;$('#vague i').style.width
 function dire(k,nom,txt){const c=$('#dit canvas').getContext('2d');c.clearRect(0,0,T,T);c.drawImage(IMG[k],k==='velo'?T:0,0,T,T,0,0,T,T);$('#dit b').textContent=nom;$('#dit span').textContent=txt}
 function boite(h,p,b,f,tetes,g,gt){const d=$('#fin');d.querySelector('h1').textContent=h;d.querySelector('p').textContent=p;const x=$('#oui'),y=$('#non'),z=$('#face');x.textContent=b;x.onclick=f;
  y.hidden=!g;y.textContent=gt||'Retour aux niveaux';y.onclick=g||null;z.textContent=$('#choix').textContent='';for(const k of tetes||[]){const c=document.createElement('canvas');c.width=c.height=T;c.getContext('2d').drawImage(IMG[k],0,0,T,T,0,0,T,T);z.append(c)}d.className='on';x.focus()}
-function pause(){if(!S||S.etat!=='joue')return;S.etat='pause';boite('Pause','Les Nazes attendent. Ils en profitent pour se perdre.','Reprendre',()=>{S.etat='joue';fermer()},[],menu)}
-function fin(g){S.etat='fini';const n=N;if(!g)return boite('Le potager est envahi…',"Un Naze est entré dans la maison. "+(NIVEAUX[n].plantes.includes('chataigne')?"Mets une châtaigne devant, et des pissenlits derrière.":"Plante d'abord des boutons d'or, puis un pissenlit par ligne."),'Réessayer',()=>neuf(n),[S.dernier||'compteur'],menu);
+function pause(){if(!S||S.etat!=='joue')return;S.etat='pause';boite('Pause','Les Nazes attendent. Ils en profitent pour se perdre.','Reprendre',()=>{S.etat='joue';fermer()},[],menu);const n=N;if(passable(n))enPlus('Passer ce niveau',()=>passer(n))}
+function fin(g){S.etat='fini';const n=N;if(!g){boite('Le potager est envahi…',"Un Naze est entré dans la maison. "+(NIVEAUX[n].plantes.includes('chataigne')?"Mets une châtaigne devant, et des pissenlits derrière.":"Plante d'abord des boutons d'or, puis un pissenlit par ligne."),'Réessayer',()=>neuf(n),[S.dernier||'compteur'],menu);if(passable(n))enPlus('Passer ce niveau, je le referai plus tard',()=>passer(n));return}
  const v=S.velos.filter(x=>x).length,f=v===L?3:v>=3?2:1,avant=partie.fleurs[n];partie.fleurs[n]=Math.max(f,avant);garder();if(window.XlndrProgression)XlndrProgression.envoyer();if(!avant)mesurer('niveaux_gagnes');
  const t='🌼'.repeat(f)+' sur 3\n'+(f===3?"Mémé n'a même pas eu à sortir son vélo.":'Garde tous les vélos de Mémé pour avoir 3 fleurs.');
  if(n+1<NIVEAUX.length)boite('Le potager est sauvé !',t,'Niveau suivant',()=>presenter(n+1),NIVEAUX[n].plantes,menu);

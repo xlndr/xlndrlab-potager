@@ -2,7 +2,7 @@
  "format": "xlndr-app/v1",
  "app": "fleurs-de-resistance",
  "nom": "Fleurs de Résistance",
- "version": "0.5.0",
+ "version": "0.6.0",
  "adresse": "potager.xlndrlab.online",
  "origines": [
   "https://potager.xlndrlab.online"
@@ -21,6 +21,11 @@
  ],
  "sans_compte": "les 3 premiers niveaux",
  "nouveautes": [
+  [
+   "2026-12-25",
+   "⏭️",
+   "Bloqué·e ? Passe le niveau et refais-le plus tard. Les niveaux de fin de chapitre sont aussi un peu plus doux."
+  ],
   [
    "2026-12-24",
    "🛍️",

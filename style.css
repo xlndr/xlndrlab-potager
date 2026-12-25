@@ -46,6 +46,6 @@ button:focus-visible{outline:3px solid var(--xk-accent-3);outline-offset:2px}
 #vote{min-height:44px;padding:8px 16px;font-weight:700}
 /* le bandeau « Mesure anonyme » attend au menu : il ne cache jamais la partie */
 #menu[hidden]~#xn1{display:none!important}
-#choix button{width:100%}#fin #choix button{background:var(--xk-accent-2);color:var(--xk-encre);padding:8px 12px}
+#choix button{width:100%}#fin #choix button:not(.doux){background:var(--xk-accent-2);color:var(--xk-encre);padding:8px 12px}
 #menu .petit{font-size:14px}
 .lien{background:none;color:var(--xk-texte);text-decoration:underline;min-height:44px;padding:0 8px}a{color:var(--xk-texte);display:inline-block;padding:12px 8px}
