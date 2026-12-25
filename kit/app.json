@@ -2,7 +2,7 @@
  "format": "xlndr-app/v1",
  "app": "fleurs-de-resistance",
  "nom": "Fleurs de Résistance",
- "version": "0.6.0",
+ "version": "0.7.0",
  "adresse": "potager.xlndrlab.online",
  "origines": [
   "https://potager.xlndrlab.online"
@@ -19,8 +19,14 @@
   "droits",
   "boutique"
  ],
+ "sources": "sources.js",
  "sans_compte": "les 3 premiers niveaux",
  "nouveautes": [
+  [
+   "2026-12-25",
+   "📖",
+   "« Vraies phrases ? » : d'où viennent les idées des Nazes, avec les vraies citations et leurs sources."
+  ],
   [
    "2026-12-25",
    "⏭️",
