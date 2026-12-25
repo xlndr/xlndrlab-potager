@@ -3,7 +3,7 @@
 /* ordre : c = Compteur, q = Critique, t = Terreux, r = Crieur. rythme : plus petit = plus serré.
  * nouveau : la plante ou le Naze présenté avant le niveau. mot : la consigne d'un niveau particulier.
  * ciel : secondes entre deux gouttes tombées du ciel (7 d'habitude, 0 = aucune). pierres : cases [colonne,ligne] où rien ne pousse.
- * depart : plantes déjà là [plante,colonne,ligne]. Colonnes 0 à 4 seulement (un téléphone n'en montre que 5), lignes 0 à 4. */
+ * depart : plantes déjà là [plante,colonne,ligne]. Colonnes 0 à 4 seulement (un téléphone n'en montre que 5). Lignes 0 à 4 partout ; une case en ligne 5 n'existe que sur un potager à 6 lignes (téléphone debout). */
 CHAPITRES.push({nom:'Le potager',niveaux:[
  {nom:'La friche',plantes:['pissenlit','bouton'],ordre:'cccccccc',rosee:150,rythme:1.25,nouveau:'compteur'},
  {nom:'Le carré de salades',plantes:['pissenlit','bouton'],ordre:'ccqccqcqcq',rosee:150,rythme:1.15,nouveau:'critique'},
