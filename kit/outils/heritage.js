@@ -117,6 +117,7 @@ function controler(web) {
     if (!envoi && /puis les envoie/.test(legal)) e.push('legal.html annonce un envoi, alors qu’il est coupé (relancer poser.js)');
     for (const [mot, re] of [['éditeur', /Éditeur/i], ['hébergeur', /Hébergeur/i], ['données', /Tes données|Données/i]]) if (!re.test(legal)) e.push('legal.html : partie « ' + mot + ' » absente');
     if (!exc.compte && socle.pieces.compte.posee && (socle.legal ? !legal.replace(/\r/g, '').includes(socle.legal) : !/id="compte"/.test(legal))) e.push('legal.html : le texte commun sur le compte manque ou a été modifié');
+    if (socle.extra && !legal.replace(/\r/g, '').includes(socle.extra)) e.push('legal.html : les paragraphes propres à l’app (legal-extra.html du socle) manquent ou ont été modifiés (relancer poser.js)');
     for (const n of socle.autres || []) if (n !== fiche.nom && [n + ' marche', 'dans ' + n, 'de ' + n + ' '].concat(/\s/.test(n) ? [n] : []).some(x => legal.includes(x))) e.push('legal.html parle d’une autre app : ' + n);
   }
   return e;
